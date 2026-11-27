@@ -1,22 +1,19 @@
 #include <iostream>
-#include <string>
-#include <cstdint>
+#include <array>
 
-int multiply(int a, int b) {
-    return a * b;
+void multiplyBy2(int *num)
+{
+    *num = *num * 2;
 }
 
-void greet(const std::string& name) {
-    std::cout << "Hello " << name << "\n";
-}
+int main()
+{
+    std::array<int, 5> numbers = {1, 2, 3, 4, 5};
 
-int main() {
-    if (1) {
-        std::cout << "Haple" << std::endl;
+    for (int i = 0; i < numbers.size(); i++)
+    {
+        multiplyBy2(&numbers.at(i));
+        std::cout << numbers.at(i) << ' ';
     }
-    std::uint8_t apple = 26;
-    std::cout << static_cast<int>(apple) << std::endl;
-    int product = multiply(5, 2);
-    std::cout << "The product of 5 and 2 is " << product << "\n";
-    return 0;
+    std::cout << std::endl;
 }
